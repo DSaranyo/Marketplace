@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperLocal Marketplace</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn.active {
+            background: #764ba2;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: #f7fafc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        /* Shop Card */
+        .shop-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .distance-badge {
+            background: #48bb78;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Cart */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-total {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-success {
+            color: #48bb78;
+        }
+
+        .text-error {
+            color: #f56565;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-content">
+            <div class="logo">🏪 HyperLocal Marketplace</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showShopkeeperView()">Shopkeeper</button>
+                <button class="nav-btn" onclick="showUserView()">Customer</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Shopkeeper Interface -->
+        <div id="shopkeeper-view">
+            <!-- Shop Registration -->
+            <div class="card">
+                <h2>🏪 Register Your Shop</h2>
+                <form id="shop-form">
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label for="shop-name">Shop Name</label>
+                            <input type="text" id="shop-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shop-phone">Phone Number</label>
+                            <input type="tel" id="shop-phone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shop-address">Shop Address</label>
+                        <textarea id="shop-address" rows="3" required></textarea>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label for="shop-lat">Latitude</label>
+                            <input type="number" id="shop-lat" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="shop-lng">Longitude</label>
+                            <input type="number" id="shop-lng" step="any" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-radius">Delivery Radius (km)</label>
+                        <input type="number" id="delivery-radius" min="1" max="50" required>
+                    </div>
+                    <button type="submit" class="btn">Register Shop</button>
+                    <button type="button" class="btn btn-secondary" onclick="getShopLocation()">
+                        📍 Get My Location
+                    </button>
+                </form>
+            </div>
+
+            <!-- Product Management -->
+            <div class="card">
+                <h2>📦 Add Products</h2>
+                <div id="shop-selector">
+                    <div class="form-group">
+                        <label for="select-shop">Select Your Shop</label>
+                        <select id="select-shop">
+                            <option value="">Choose a shop...</option>
+                        </select>
+                    </div>
+                </div>
+                <form id="product-form" class="hidden">
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label for="product-name">Product Name</label>
+                            <input type="text" id="product-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-price">Price (₹)</label>
+                            <input type="number" id="product-price" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-image">Image URL (optional)</label>
+                        <input type="url" id="product-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <button type="submit" class="btn">Add Product</button>
+                </form>
+            </div>
+
+            <!-- Shop Products Display -->
+            <div id="shop-products" class="card hidden">
+                <h2>Your Products</h2>
+                <div id="products-list" class="grid grid-3"></div>
+            </div>
+        </div>
+
+        <!-- User/Customer Interface -->
+        <div id="user-view" class="hidden">
+            <!-- Location Setting -->
+            <div class="card">
+                <h2>📍 Set Your Location</h2>
+                <form id="location-form">
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label for="user-lat">Your Latitude</label>
+                            <input type="number" id="user-lat" step="any" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-lng">Your Longitude</label>
+                            <input type="number" id="user-lng" step="any" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Set Location</button>
+                    <button type="button" class="btn btn-secondary" onclick="getUserLocation()">
+                        📍 Use GPS Location
+                    </button>
+                </form>
+                <div id="location-status" class="mt-1"></div>
+            </div>
+
+            <!-- Product Search -->
+            <div class="card">
+                <h2>🔍 Search Products</h2>
+                <div class="form-group">
+                    <input type="text" id="search-query" placeholder="Search for products...">
+                </div>
+                <button onclick="searchProducts()" class="btn">Search</button>
+            </div>
+
+            <!-- Search Results -->
+            <div id="search-results" class="card hidden">
+                <h2>Search Results</h2>
+                <div id="results-list"></div>
+            </div>
+
+            <!-- Shopping Cart -->
+            <div id="cart-section" class="card hidden">
+                <h2>🛒 Your Cart</h2>
+                <div id="cart-items"></div>
+                <div id="cart-total" class="cart-total"></div>
+                <button onclick="showCheckout()" class="btn mt-1">Proceed to Checkout</button>
+            </div>
+
+            <!-- Checkout -->
+            <div id="checkout-section" class="card hidden">
+                <h2>📝 Checkout</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="delivery-address">Delivery Address</label>
+                        <textarea id="delivery-address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-method">Payment Method</label>
+                        <select id="payment-method" required>
+                            <option value="">Choose payment method...</option>
+                            <option value="cod">Cash on Delivery</option>
+                            <option value="online">Online Payment</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Place Order</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideCheckout()">Back to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables for app state
+        let currentUserLocation = null;
+        let shoppingCart = [];
+        let selectedShopId = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadShopsToSelector();
+            updateCartDisplay();
+            
+            // Set up form event listeners
+            document.getElementById('shop-form').addEventListener('submit', registerShop);
+            document.getElementById('product-form').addEventListener('submit', addProduct);
+            document.getElementById('location-form').addEventListener('submit', setUserLocation);
+            document.getElementById('checkout-form').addEventListener('submit', placeOrder);
+            document.getElementById('select-shop').addEventListener('change', handleShopSelection);
+            
+            // Set up search functionality
+            document.getElementById('search-query').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+        });
+
+        // Navigation Functions
+        function showShopkeeperView() {
+            document.getElementById('shopkeeper-view').classList.remove('hidden');
+            document.getElementById('user-view').classList.add('hidden');
+            updateNavButtons('shopkeeper');
+        }
+
+        function showUserView() {
+            document.getElementById('shopkeeper-view').classList.add('hidden');
+            document.getElementById('user-view').classList.remove('hidden');
+            updateNavButtons('user');
+        }
+
+        function updateNavButtons(active) {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if (active === 'shopkeeper') {
+                document.querySelectorAll('.nav-btn')[0].classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-btn')[1].classList.add('active');
+            }
+        }
+
+        // Shop Registration Functions
+        function registerShop(e) {
+            e.preventDefault();
+            
+            const shopData = {
+                id: Date.now().toString(),
+                name: document.getElementById('shop-name').value,
+                phone: document.getElementById('shop-phone').value,
+                address: document.getElementById('shop-address').value,
+                latitude: parseFloat(document.getElementById('shop-lat').value),
+                longitude: parseFloat(document.getElementById('shop-lng').value),
+                deliveryRadius: parseFloat(document.getElementById('delivery-radius').value),
+                products: []
+            };
+
+            // Save to localStorage
+            let shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            shops.push(shopData);
+            localStorage.setItem('shops', JSON.stringify(shops));
+
+            // Reset form and update UI
+            document.getElementById('shop-form').reset();
+            loadShopsToSelector();
+            showMessage('Shop registered successfully!', 'success');
+        }
+
+        function getShopLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        document.getElementById('shop-lat').value = position.coords.latitude.toFixed(6);
+                        document.getElementById('shop-lng').value = position.coords.longitude.toFixed(6);
+                        showMessage('Location detected successfully!', 'success');
+                    },
+                    function(error) {
+                        showMessage('Error getting location: ' + error.message, 'error');
+                    }
+                );
+            } else {
+                showMessage('Geolocation is not supported by this browser', 'error');
+            }
+        }
+
+        function loadShopsToSelector() {
+            const shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            const selector = document.getElementById('select-shop');
+            
+            // Clear existing options except the first one
+            while (selector.children.length > 1) {
+                selector.removeChild(selector.lastChild);
+            }
+            
+            shops.forEach(shop => {
+                const option = document.createElement('option');
+                option.value = shop.id;
+                option.textContent = shop.name;
+                selector.appendChild(option);
+            });
+        }
+
+        function handleShopSelection(e) {
+            selectedShopId = e.target.value;
+            if (selectedShopId) {
+                document.getElementById('product-form').classList.remove('hidden');
+                loadShopProducts(selectedShopId);
+            } else {
+                document.getElementById('product-form').classList.add('hidden');
+                document.getElementById('shop-products').classList.add('hidden');
+            }
+        }
+
+        // Product Management Functions
+        function addProduct(e) {
+            e.preventDefault();
+            
+            if (!selectedShopId) {
+                showMessage('Please select a shop first', 'error');
+                return;
+            }
+
+            const productData = {
+                id: Date.now().toString(),
+                name: document.getElementById('product-name').value,
+                price: parseFloat(document.getElementById('product-price').value),
+                description: document.getElementById('product-description').value,
+                image: document.getElementById('product-image').value,
+                shopId: selectedShopId
+            };
+
+            // Update shop's products
+            let shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            const shopIndex = shops.findIndex(shop => shop.id === selectedShopId);
+            if (shopIndex !== -1) {
+                shops[shopIndex].products.push(productData);
+                localStorage.setItem('shops', JSON.stringify(shops));
+                
+                // Reset form and update display
+                document.getElementById('product-form').reset();
+                loadShopProducts(selectedShopId);
+                showMessage('Product added successfully!', 'success');
+            }
+        }
+
+        function loadShopProducts(shopId) {
+            const shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            const shop = shops.find(s => s.id === shopId);
+            
+            if (shop && shop.products.length > 0) {
+                const productsContainer = document.getElementById('products-list');
+                productsContainer.innerHTML = '';
+                
+                shop.products.forEach(product => {
+                    const productCard = createProductCard(product, true);
+                    productsContainer.appendChild(productCard);
+                });
+                
+                document.getElementById('shop-products').classList.remove('hidden');
+            } else {
+                document.getElementById('shop-products').classList.add('hidden');
+            }
+        }
+
+        // User Location Functions
+        function setUserLocation(e) {
+            e.preventDefault();
+            
+            currentUserLocation = {
+                latitude: parseFloat(document.getElementById('user-lat').value),
+                longitude: parseFloat(document.getElementById('user-lng').value)
+            };
+            
+            document.getElementById('location-status').innerHTML = 
+                '<div class="text-success">✅ Location set successfully!</div>';
+        }
+
+        function getUserLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        document.getElementById('user-lat').value = position.coords.latitude.toFixed(6);
+                        document.getElementById('user-lng').value = position.coords.longitude.toFixed(6);
+                        
+                        currentUserLocation = {
+                            latitude: position.coords.latitude,
+                            longitude: position.coords.longitude
+                        };
+                        
+                        document.getElementById('location-status').innerHTML = 
+                            '<div class="text-success">✅ GPS location detected and set!</div>';
+                    },
+                    function(error) {
+                        document.getElementById('location-status').innerHTML = 
+                            '<div class="text-error">❌ Error getting location: ' + error.message + '</div>';
+                    }
+                );
+            } else {
+                document.getElementById('location-status').innerHTML = 
+                    '<div class="text-error">❌ Geolocation is not supported by this browser</div>';
+            }
+        }
+
+        // Search Functions
+        function searchProducts() {
+            const query = document.getElementById('search-query').value.toLowerCase().trim();
+            
+            if (!query) {
+                showMessage('Please enter a search term', 'error');
+                return;
+            }
+            
+            if (!currentUserLocation) {
+                showMessage('Please set your location first', 'error');
+                return;
+            }
+
+            const shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            const results = [];
+
+            shops.forEach(shop => {
+                const distance = calculateDistance(
+                    currentUserLocation.latitude,
+                    currentUserLocation.longitude,
+                    shop.latitude,
+                    shop.longitude
+                );
+
+                if (distance <= shop.deliveryRadius) {
+                    const matchingProducts = shop.products.filter(product =>
+                        product.name.toLowerCase().includes(query) ||
+                        product.description.toLowerCase().includes(query)
+                    );
+
+                    if (matchingProducts.length > 0) {
+                        results.push({
+                            shop: shop,
+                            products: matchingProducts,
+                            distance: distance
+                        });
+                    }
+                }
+            });
+
+            displaySearchResults(results, query);
+        }
+
+        function displaySearchResults(results, query) {
+            const resultsContainer = document.getElementById('results-list');
+            const resultsSection = document.getElementById('search-results');
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<div class="text-center">No products found near your location.</div>';
+                resultsSection.classList.remove('hidden');
+                return;
+            }
+
+            // Sort results by distance
+            results.sort((a, b) => a.distance - b.distance);
+
+            resultsContainer.innerHTML = '';
+            results.forEach(result => {
+                const shopCard = createShopResultCard(result);
+                resultsContainer.appendChild(shopCard);
+            });
+
+            resultsSection.classList.remove('hidden');
+        }
+
+        function createShopResultCard(result) {
+            const shopCard = document.createElement('div');
+            shopCard.className = 'shop-card';
+            
+            shopCard.innerHTML = `
+                <div class="shop-header">
+                    <h3>${result.shop.name}</h3>
+                    <div class="distance-badge">${result.distance.toFixed(1)} km away</div>
+                </div>
+                <p><strong>📞 Phone:</strong> ${result.shop.phone}</p>
+                <p><strong>📍 Address:</strong> ${result.shop.address}</p>
+                <div class="grid grid-3 mt-1" id="shop-products-${result.shop.id}"></div>
+            `;
+
+            // Add products to the shop card
+            const productsContainer = shopCard.querySelector(`#shop-products-${result.shop.id}`);
+            result.products.forEach(product => {
+                const productCard = createProductCard(product, false);
+                productsContainer.appendChild(productCard);
+            });
+
+            return shopCard;
+        }
+
+        function createProductCard(product, isShopkeeper) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            card.innerHTML = `
+                <div class="product-image">
+                    ${product.image ? `<img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">` : '📦 No Image'}
+                </div>
+                <h4>${product.name}</h4>
+                <p class="text-success"><strong>₹${product.price}</strong></p>
+                <p>${product.description || 'No description available'}</p>
+                ${!isShopkeeper ? `<button class="btn mt-1" onclick="addToCart('${product.id}', '${product.shopId}')">Add to Cart</button>` : ''}
+            `;
+
+            return card;
+        }
+
+        // Shopping Cart Functions
+        function addToCart(productId, shopId) {
+            const shops = JSON.parse(localStorage.getItem('shops') || '[]');
+            const shop = shops.find(s => s.id === shopId);
+            const product = shop.products.find(p => p.id === productId);
+
+            if (product) {
+                const cartItem = shoppingCart.find(item => item.product.id === productId);
+                if (cartItem) {
+                    cartItem.quantity += 1;
+                } else {
+                    shoppingCart.push({
+                        product: product,
+                        shop: shop,
+                        quantity: 1
+                    });
+                }
+                
+                updateCartDisplay();
+                showMessage('Product added to cart!', 'success');
+            }
+        }
+
+        function removeFromCart(productId) {
+            shoppingCart = shoppingCart.filter(item => item.product.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateCartQuantity(productId, change) {
+            const item = shoppingCart.find(item => item.product.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartSection = document.getElementById('cart-section');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+
+            if (shoppingCart.length === 0) {
+                cartSection.classList.add('hidden');
+                return;
+            }
+
+            cartSection.classList.remove('hidden');
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            shoppingCart.forEach(item => {
+                const itemTotal = item.product.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div>
+                        <h4>${item.product.name}</h4>
+                        <p>From: ${item.shop.name}</p>
+                        <p>₹${item.product.price} each</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="display: flex; align-items: center; gap: 10px; justify-content: flex-end; margin-bottom: 10px;">
+                            <button class="btn btn-secondary" onclick="updateCartQuantity('${item.product.id}', -1)" style="padding: 5px 10px;">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="btn btn-secondary" onclick="updateCartQuantity('${item.product.id}', 1)" style="padding: 5px 10px;">+</button>
+                        </div>
+                        <p><strong>₹${itemTotal.toFixed(2)}</strong></p>
+                        <button class="btn btn-secondary" onclick="removeFromCart('${item.product.id}')" style="padding: 5px 10px; margin-top: 5px;">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            cartTotal.innerHTML = `Total: ₹${total.toFixed(2)}`;
+        }
+
+        // Checkout Functions
+        function showCheckout() {
+            document.getElementById('cart-section').classList.add('hidden');
+            document.getElementById('checkout-section').classList.remove('hidden');
+        }
+
+        function hideCheckout() {
+            document.getElementById('cart-section').classList.remove('hidden');
+            document.getElementById('checkout-section').classList.add('hidden');
+        }
+
+        function placeOrder(e) {
+            e.preventDefault();
+            
+            const orderData = {
+                id: Date.now().toString(),
+                items: shoppingCart,
+                deliveryAddress: document.getElementById('delivery-address').value,
+                paymentMethod: document.getElementById('payment-method').value,
+                total: shoppingCart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0),
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            // Save order to localStorage
+            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            // Clear cart and reset UI
+            shoppingCart = [];
+            updateCartDisplay();
+            document.getElementById('checkout-form').reset();
+            document.getElementById('checkout-section').classList.add('hidden');
+
+            showMessage('Order placed successfully! Order ID: ' + orderData.id, 'success');
+        }
+
+        // Utility Functions
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Earth's radius in kilometers
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        function showMessage(message, type) {
+            // Create a temporary message element
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 10px;
+                color: white;
+                font-weight: bold;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                background: ${type === 'success' ? '#48bb78' : '#f56565'};
+            `;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Remove message after 3 seconds
+            setTimeout(() => {
+                messageDiv.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(messageDiv);
+                }, 300);
+            }, 3000);
+        }
+
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
